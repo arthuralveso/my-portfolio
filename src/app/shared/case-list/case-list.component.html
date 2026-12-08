@@ -1,0 +1,18 @@
+<ol class="cases">
+  @for (item of cases; track item.title) {
+    <li class="case">
+      <div class="body">
+        <h3 class="title">{{ item.title }}</h3>
+        <p class="where label">{{ item.where }}</p>
+        <p class="text">{{ item.text }}</p>
+        @if (showTags()) {
+          <p class="tags label">{{ item.tags.join(' · ') }}</p>
+        }
+      </div>
+      <p class="metric">
+        <strong class="display num mark">{{ item.metric }}</strong>
+        <span class="label">{{ item.metricLabel }}</span>
+      </p>
+    </li>
+  }
+</ol>
