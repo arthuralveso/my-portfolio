@@ -1,0 +1,50 @@
+<section class="contact jacket" [class.primary]="primary()" aria-labelledby="contact-h">
+  <div class="intro">
+    @if (primary()) {
+      <h1 id="contact-h" class="display">
+        <span class="reveal"><span>{{ c.heading }}</span></span>
+      </h1>
+    } @else {
+      <h2 id="contact-h" class="display">{{ c.heading }}</h2>
+    }
+    <p class="lede">{{ c.lede }}</p>
+  </div>
+
+  <ul class="list">
+    <li>
+      <span class="label">{{ c.emailLabel }}</span>
+      <a class="value email display" [href]="'mailto:' + p.email">{{ p.email }}</a>
+      <button class="btn ghost copy" type="button" (click)="copy()">
+        <lucide-icon [img]="copied() ? icons.Check : icons.Copy" />
+        <span aria-live="polite">{{ copied() ? ui.copied : ui.copy }}</span>
+      </button>
+    </li>
+    <li>
+      <span class="label">{{ c.linkedinLabel }}</span>
+      <a class="value link" [href]="p.linkedin" target="_blank" rel="noopener"
+        >{{ c.linkedinHandle }} <lucide-icon [img]="icons.ArrowUpRight"
+      /></a>
+    </li>
+    <li>
+      <span class="label">{{ c.githubLabel }}</span>
+      <a class="value link" [href]="p.github" target="_blank" rel="noopener"
+        >{{ c.githubHandle }} <lucide-icon [img]="icons.ArrowUpRight"
+      /></a>
+    </li>
+    <li>
+      <span class="label">{{ c.phoneLabel }}</span>
+      <a class="value link num" [href]="p.phoneHref">{{ p.phone }}</a>
+    </li>
+    <li>
+      <span class="label">{{ c.resumeLabel }}</span>
+      <a class="value link" [href]="p.resume" download
+        >{{ c.resumeValue }} <lucide-icon [img]="icons.ArrowDown"
+      /></a>
+    </li>
+  </ul>
+
+  <footer class="foot">
+    <p>{{ credit }}</p>
+    <p class="num">{{ timeLabel }}: {{ clock() }}</p>
+  </footer>
+</section>

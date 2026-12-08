@@ -1,18 +1,24 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArrowRight, ArrowUpRight, LucideAngularModule } from 'lucide-angular';
+import { ArrowDown, ArrowRight, ArrowUpRight, LucideAngularModule } from 'lucide-angular';
 
-import { HOME } from '../../shared/data/content.data';
+import { CaseListComponent } from '../../shared/case-list/case-list.component';
+import { ContactPanelComponent } from '../../shared/contact-panel/contact-panel.component';
+import { ABOUT, HOME, PROFILE, WORK } from '../../shared/data/content.data';
+import { JobListComponent } from '../../shared/job-list/job-list.component';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, LucideAngularModule],
+  imports: [RouterLink, LucideAngularModule, CaseListComponent, JobListComponent, ContactPanelComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
   protected readonly c = HOME;
-  protected readonly icons = { ArrowRight, ArrowUpRight };
+  protected readonly work = WORK;
+  protected readonly about = ABOUT;
+  protected readonly profile = PROFILE;
+  protected readonly icons = { ArrowDown, ArrowRight, ArrowUpRight };
   protected readonly clock = signal(this.now());
 
   constructor() {

@@ -1,63 +1,82 @@
-<section class="page home">
-  <div class="split">
-    <div class="head">
-      <h1 class="role display">
-        <span class="reveal"
-          ><span style="--d: 0.05s">{{ c.role1 }}</span></span
-        >
-        <span class="reveal"
-          ><span style="--d: 0.15s">{{ c.role2 }}</span></span
-        >
-      </h1>
+<section class="hero jacket">
+  <div class="cover">
+    <h1 class="title">
+      <span class="name display" aria-label="Arthur Alves">
+        <span class="reveal" aria-hidden="true"><span>Arthur</span></span>
+        <span class="reveal" aria-hidden="true"><span style="--d: 0.08s">Alves</span></span>
+      </span>
+      <span class="role">{{ c.role }}</span>
+    </h1>
 
-      <ul class="tags fade" style="--d: 0.35s" aria-label="Focus">
-        @for (tag of c.tags; track tag) {
-          <li class="chip">{{ tag }}</li>
-        }
-      </ul>
-    </div>
-
-    <p class="status mono fade" style="--d: 0.3s"><i class="dot"></i>{{ c.status }}</p>
-
-    <figure class="photo fade" style="--d: 0.25s">
-      <div class="frame">
-        <img
-          src="/assets/avatar.jpg"
-          width="504"
-          height="468"
-          alt="Portrait of Arthur Alves"
-          fetchpriority="high"
-        />
-      </div>
-      <figcaption class="caption mono">
-        <lucide-icon class="arrow" [img]="icons.ArrowRight" />
-        <span>{{ c.caption }}</span>
-      </figcaption>
+    <figure class="plate">
+      <img
+        src="/assets/avatar.jpg"
+        width="1024"
+        height="936"
+        alt="Portrait of Arthur Alves"
+        fetchpriority="high"
+      />
     </figure>
 
-    <div class="blurb mono fade" style="--d: 0.45s">
-      @for (paragraph of c.blurb; track paragraph) {
-        <p>{{ paragraph }}</p>
-      }
+    <p class="blurb">{{ c.blurb }}</p>
+
+    <div class="actions">
+      <a class="btn" routerLink="/contact"
+        >{{ c.ctas.contact }} <lucide-icon [img]="icons.ArrowUpRight"
+      /></a>
+      <a class="btn ghost" [href]="profile.resume" download
+        >{{ c.ctas.resume }} <lucide-icon [img]="icons.ArrowDown"
+      /></a>
     </div>
+  </div>
 
-    <div class="outro">
-      <h2 class="name display" aria-label="Arthur Alves">
-        <span class="reveal"><span style="--d: 0.3s">Arthur</span></span>
-        <span class="reveal"><span style="--d: 0.4s">Alves</span></span>
-      </h2>
-
-      <div class="meta mono fade" style="--d: 0.6s">
-        @for (cta of c.ctas; track cta.path) {
-          <a class="cta" [routerLink]="cta.path">
-            {{ cta.label }} <lucide-icon class="arrow" [img]="icons.ArrowUpRight" />
-          </a>
-        }
+  <dl class="facts">
+    @for (f of c.facts; track f.k) {
+      <div>
+        <dt class="label">{{ f.k }}</dt>
+        <dd>{{ f.v }}</dd>
       </div>
-
-      <p class="clock mono fade" style="--d: 0.7s">{{ clock() }}</p>
+    }
+    <div>
+      <dt class="label">{{ c.timeLabel }}</dt>
+      <dd class="num">{{ clock() }}</dd>
     </div>
+    <div class="focus">
+      <dt class="label">{{ c.focusLabel }}</dt>
+      <dd>{{ c.focus.join(', ') }}</dd>
+    </div>
+  </dl>
+</section>
 
-    <p class="credit mono fade" style="--d: 0.6s">{{ c.credit }}</p>
+<section class="section wrap paper" aria-labelledby="work-h">
+  <header class="section-head">
+    <h2 id="work-h" class="display">{{ work.selected }}</h2>
+    <p>{{ work.lede }}</p>
+  </header>
+
+  <app-case-list />
+</section>
+
+<section class="section wrap paper exp" aria-labelledby="exp-h">
+  <header class="section-head">
+    <h2 id="exp-h" class="display">{{ work.expHeading }}</h2>
+  </header>
+
+  <app-job-list />
+
+  <a class="link more" routerLink="/work"
+    >{{ c.workLink }} <lucide-icon [img]="icons.ArrowRight"
+  /></a>
+</section>
+
+<section class="section wrap paper about" aria-labelledby="about-h">
+  <h2 id="about-h" class="statement">{{ about.statement }}</h2>
+  <div class="story">
+    <p>{{ about.p1 }}</p>
+    <a class="link" routerLink="/about"
+      >{{ c.aboutLink }} <lucide-icon [img]="icons.ArrowRight"
+    /></a>
   </div>
 </section>
+
+<app-contact-panel />

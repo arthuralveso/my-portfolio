@@ -1,0 +1,32 @@
+:host { display: block; }
+
+.jobs { border-top: 2px solid var(--fg); }
+
+.job {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--pad);
+  align-items: baseline;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.period { grid-column: 1 / span 3; }
+
+.company {
+  grid-column: 4 / span 5;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.client { white-space: nowrap; }
+
+.role { grid-column: 9 / -1; color: var(--fg-soft); }
+
+@media (max-width: 760px) {
+  .job { row-gap: 4px; }
+  .period, .company, .role { grid-column: 1 / -1; }
+}

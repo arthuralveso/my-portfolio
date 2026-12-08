@@ -1,20 +1,16 @@
 import { Component } from '@angular/core';
-import { ArrowRight, LucideAngularModule } from 'lucide-angular';
 
-import { CASES, JOBS } from '../../shared/data/content.data';
+import { CaseListComponent } from '../../shared/case-list/case-list.component';
+import { ContactPanelComponent } from '../../shared/contact-panel/contact-panel.component';
+import { WORK } from '../../shared/data/content.data';
+import { JobListComponent } from '../../shared/job-list/job-list.component';
 
 @Component({
   selector: 'app-work',
-  imports: [LucideAngularModule],
+  imports: [CaseListComponent, JobListComponent, ContactPanelComponent],
   templateUrl: './work.component.html',
   styleUrl: './work.component.scss',
 })
 export class WorkComponent {
-  protected readonly cases = CASES;
-  protected readonly jobs = JOBS;
-  protected readonly ArrowRight = ArrowRight;
-  protected readonly heading = 'Work';
-  protected readonly expHeading = 'Experience';
-  protected readonly lede =
-    'A selection of systems in production at Itaú and BTG Pactual, and the numbers they moved.';
+  protected readonly c = WORK;
 }
